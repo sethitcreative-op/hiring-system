@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Do not redirect requests for the backend API
+  RewriteCond %{REQUEST_URI} !^/backend/
+
+  # If the requested file or directory does not exist
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+
+  # Redirect to index.html to allow React Router to handle it
+  RewriteRule ^.*$ /index.html [L]
+</IfModule>

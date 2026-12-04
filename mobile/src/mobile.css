@@ -1,0 +1,343 @@
+/* ─────────────────────────────────────────────────────────────
+   HireImpact Mobile Interface Stylesheet
+   Ultra-sleek, thumb-optimized, glassmorphic smartphone UX
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --mobile-bg: #090D1A;
+  --mobile-card-bg: rgba(15, 23, 42, 0.78);
+  --mobile-card-border: rgba(255, 255, 255, 0.09);
+  --mobile-accent: #3B82F6;
+  --mobile-accent-gradient: linear-gradient(135deg, #2563EB 0%, #DC2626 100%);
+  --mobile-primary-btn: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  --mobile-success-btn: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  --mobile-text: #FFFFFF;
+  --mobile-muted: #94A3B8;
+  --mobile-subtle: #64748B;
+  --mobile-radius: 22px;
+  --mobile-radius-sm: 14px;
+  --mobile-radius-full: 9999px;
+  --mobile-safe-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+html.light-mode {
+  --mobile-bg: #F1F5F9;
+  --mobile-card-bg: rgba(255, 255, 255, 0.92);
+  --mobile-card-border: rgba(226, 232, 240, 0.9);
+  --mobile-text: #0F172A;
+  --mobile-muted: #475569;
+  --mobile-subtle: #94A3B8;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  background: var(--mobile-bg);
+  color: var(--mobile-text);
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Mobile Container Shell ── */
+.mobile-shell-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  background: var(--mobile-bg);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.mobile-app-shell {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--mobile-bg);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+}
+
+/* On wide screens, center with subtle phone mock borders */
+@media (min-width: 768px) {
+  .mobile-shell-wrapper {
+    padding: 24px 0 32px;
+    background: radial-gradient(circle at 50% 20%, #172554 0%, #090D1A 60%);
+  }
+  .mobile-app-shell {
+    min-height: 92vh;
+    border-radius: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+}
+
+/* ── Mobile Top Header ── */
+.mobile-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(9, 13, 26, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--mobile-card-border);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+html.light-mode .mobile-header {
+  background: rgba(241, 245, 249, 0.92);
+}
+
+/* ── Content Viewport ── */
+.mobile-content {
+  flex: 1;
+  padding: 16px 18px 96px; /* 96px bottom padding to clear bottom nav */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Mobile Fixed Bottom Nav ── */
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  z-index: 60;
+  background: rgba(10, 15, 29, 0.94);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 1px solid var(--mobile-card-border);
+  padding: 8px 12px calc(8px + var(--mobile-safe-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.4);
+}
+
+html.light-mode .mobile-bottom-nav {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  color: var(--mobile-muted);
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.2s ease;
+  position: relative;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-nav-item:active {
+  transform: scale(0.92);
+}
+
+.mobile-nav-item.active {
+  color: #60A5FA;
+}
+
+.mobile-nav-item.active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 3px;
+  background: #3B82F6;
+  border-radius: 999px;
+  box-shadow: 0 0 10px #3B82F6;
+}
+
+/* ── Glassmorphic Cards ── */
+.mobile-card {
+  background: var(--mobile-card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--mobile-card-border);
+  border-radius: var(--mobile-radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.mobile-card:active {
+  transform: scale(0.99);
+}
+
+/* ── Touch Buttons ── */
+.mobile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 22px;
+  border-radius: var(--mobile-radius-sm);
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mobile-btn:active {
+  transform: scale(0.96);
+}
+
+.mobile-btn-primary {
+  background: var(--mobile-accent-gradient);
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+}
+
+.mobile-btn-success {
+  background: var(--mobile-success-btn);
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
+.mobile-btn-outline {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--mobile-card-border);
+  color: var(--mobile-text);
+}
+
+.mobile-btn-outline:active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Mobile Form Inputs ── */
+.mobile-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.mobile-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--mobile-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mobile-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--mobile-radius-sm);
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--mobile-card-border);
+  color: var(--mobile-text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  outline: none;
+  box-sizing: border-box;
+}
+
+html.light-mode .mobile-input {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+}
+
+.mobile-input:focus {
+  border-color: var(--mobile-accent);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* ── Assessment Choice Touch Pill ── */
+.mobile-choice-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid var(--mobile-card-border);
+  color: var(--mobile-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-size: 0.92rem;
+}
+
+.mobile-choice-pill:active {
+  transform: scale(0.98);
+}
+
+.mobile-choice-pill.selected {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: #3B82F6;
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+}
+
+/* ── Likert Scale for Personality Test ── */
+.mobile-likert-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.mobile-likert-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--mobile-card-border);
+  color: var(--mobile-muted);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-likert-btn:active {
+  transform: scale(0.92);
+}
+
+.mobile-likert-btn.active {
+  background: linear-gradient(135deg, #2563EB, #1D4ED8);
+  border-color: #60A5FA;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
